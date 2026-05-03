@@ -54,7 +54,7 @@ def loader_user(user_id):
 # Routes
 @app.route('/')
 def homes():
-    return render_template('login.html')
+    return redirect(url_for("login"))
 
 @app.route('/register', methods=["GET", "POST"])
 def register():
@@ -137,4 +137,5 @@ if not os.path.exists('collections.db'):
 #     db.create_all()
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0",debug=True)
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port, debug=False)
